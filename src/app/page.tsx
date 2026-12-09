@@ -3,14 +3,14 @@
 import "@/lib/no-devtools";
 import { Renderer } from "@openuidev/react-lang";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Camera, ChevronRight, ImageUp, RotateCcw, Trash2, UserRound, X, Zap } from "lucide-react";
+import { ArrowLeft, Camera, Check, ChevronRight, ImageUp, RotateCcw, Trash2, UserRound, X, Zap } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { kindMeta, kindStyle } from "@/components/blocks";
 import type { Kind } from "@/lib/defs";
 import { library } from "@/lib/library";
 import { samples, type Sample } from "@/lib/samples";
 import { demoProfile, DocProvider, hasProfile, profileFields, useStore, type Doc, type Profile, type Status } from "@/lib/store";
-import { countdown, cx, daysUntil, fileToDataUrl, parseDay, shortDate, toJpeg, todayKey } from "@/lib/util";
+import { clock, countdown, cx, daysUntil, fileToDataUrl, money, parseDay, shortDate, toJpeg, todayKey } from "@/lib/util";
 
 type Mode = { mode: "live" | "demo"; provider: string | null };
 
@@ -369,6 +369,8 @@ function Home({
         </div>
       </section>
 
+      <Agenda docs={docs} onOpen={onOpen} />
+
       <section className="mt-16">
         <div className="flex items-baseline justify-between">
           <h2 className="font-serif text-4xl">Your pile</h2>
@@ -432,6 +434,136 @@ function Home({
         </p>
       </footer>
     </main>
+  );
+}
+
+/* ---------- what needs you ---------- */
+
+type Todo = { doc: Doc; sort: number; when: string; urgent: boolean; action: string; detail?: string; amount?: number; date?: Date };
+
+const minutesOf = (t: string) => {
+  const [h, m] = t.split(":").map(Number);
+  return h * 60 + (m || 0);
+};
+
+/** Everything in the pile that still wants something from you, soonest first. */
+function todosOf(docs: Doc[]): Todo[] {
+  const day = todayKey();
+  const out: Todo[] = [];
+  for (const doc of docs) {
+    if (doc.streaming || doc.error) continue;
+    const times = doc.meta?.doses;
+    if (times?.length) {
+      const taken = Object.entries(doc.state).find(([k]) => k.endsWith(".taken"))?.[1] as Record<string, number> | undefined;
+      const left = times.map((t, i) => ({ t, i })).filter(({ i }) => !taken?.[`${day}#${i}`]);
+      if (left.length) {
+        const now = new Date();
+        const late = minutesOf(left[0].t) < now.getHours() * 60 + now.getMinutes();
+        out.push({
+          doc,
+          sort: -0.5,
+          when: "Today",
+          urgent: late,
+          action: `${late ? "Dose due since" : "Next dose"} ${clock(left[0].t)}`,
+          detail: `${times.length - left.length} of ${times.length} taken today`,
+        });
+      }
+      continue;
+    }
+    if (doc.status?.tone === "done") continue;
+    const due = parseDay(doc.meta?.dueDate);
+    if (!due) continue;
+    const n = daysUntil(due);
+    if (n > 21) continue;
+    const amount = doc.meta?.amount;
+    const owed = typeof amount === "number" ? money(amount) : "";
+    const label = doc.meta?.dueLabel?.replace(/\s+by:?$/i, "");
+    const action =
+      doc.kind === "ticket" ? `Pay ${owed} or contest`.replace("  ", " ") : doc.kind === "bill" && owed ? `Pay ${owed}` : label || (doc.kind === "form" ? "Fill in, sign and return" : owed ? `Pay ${owed}` : "Deal with it");
+    // Same sender, earlier paper: say how this one compares.
+    const payee = doc.meta?.payee?.toLowerCase();
+    const before = payee
+      ? docs.find((d) => d.id !== doc.id && d.createdAt < doc.createdAt && d.meta?.payee?.toLowerCase() === payee && typeof d.meta.amount === "number")
+      : undefined;
+    const diff = before && typeof amount === "number" ? amount - (before.meta!.amount as number) : 0;
+    out.push({
+      doc,
+      sort: n,
+      when: n < 0 ? `Overdue ${countdown(due)}` : n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`,
+      urgent: n <= 3,
+      action,
+      detail: Math.abs(diff) >= 0.01 ? `${money(Math.abs(diff))} ${diff > 0 ? "more" : "less"} than your last one from them` : doc.status?.label,
+      amount: doc.kind === "ticket" ? undefined : amount,
+      date: due,
+    });
+  }
+  return out.sort((a, b) => a.sort - b.sort);
+}
+
+function Agenda({ docs, onOpen }: { docs: Doc[]; onOpen: (id: string) => void }) {
+  const todos = todosOf(docs);
+  const settled = docs.filter((d) => !d.streaming && !d.error).length;
+  if (!settled) return null;
+  const owed = todos.reduce((sum, t) => sum + (t.amount ?? 0), 0);
+
+  if (!todos.length)
+    return (
+      <section className="mt-16">
+        <div className="card flex items-center gap-4 !p-6">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#0B6B4F] text-white">
+            <Check size={22} />
+          </span>
+          <div>
+            <p className="font-serif text-3xl leading-none">All caught up</p>
+            <p className="mt-1 text-sm text-muted">Nothing in your pile needs you right now.</p>
+          </div>
+        </div>
+      </section>
+    );
+
+  return (
+    <section className="mt-16">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 className="font-serif text-4xl">
+          {todos.length} thing{todos.length === 1 ? "" : "s"} need{todos.length === 1 ? "s" : ""} you
+        </h2>
+        {owed > 0 ? (
+          <span className="text-sm text-muted">
+            <span className="font-semibold text-ink">{money(owed)}</span> to pay
+          </span>
+        ) : null}
+      </div>
+      <ol className="card mt-5 divide-y divide-line/70 !p-0">
+        {todos.map((t) => {
+          const meta = kindMeta[t.doc.kind ?? "other"] ?? kindMeta.other;
+          return (
+            <li key={t.doc.id} style={kindStyle(t.doc.kind)}>
+              <button type="button" onClick={() => onOpen(t.doc.id)} className="flex w-full items-center gap-4 px-4 py-3.5 text-left transition hover:bg-paper/70 sm:px-5">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
+                  {t.date ? (
+                    <span className="text-center leading-none">
+                      <span className="block text-[10px] font-semibold uppercase tracking-wider">{t.date.toLocaleDateString("en-US", { month: "short" })}</span>
+                      <span className="block font-serif text-2xl text-ink">{t.date.getDate()}</span>
+                    </span>
+                  ) : (
+                    <meta.icon size={20} />
+                  )}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold leading-tight">{t.action}</span>
+                  <span className="block truncate text-sm text-muted">
+                    {t.doc.title}
+                    {t.detail ? ` · ${t.detail}` : ""}
+                  </span>
+                </span>
+                <span className={cx("chip shrink-0", t.urgent ? "chip-urgent" : "chip-plain")}>{t.when}</span>
+                <ChevronRight size={18} className="hidden shrink-0 text-ink/30 sm:block" />
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 

@@ -320,7 +320,7 @@ export function PayBlock({ props, statementId }: P<PayProps>) {
           {props.reference ? (
             <Btn
               onClick={() => {
-                navigator.clipboard?.writeText(props.reference ?? "");
+                void navigator.clipboard?.writeText(props.reference ?? "").catch(() => {});
                 flashCopy();
               }}
             >
@@ -443,7 +443,7 @@ export function DeadlineBlock({ props }: P<{ label: string; date: string; note: 
   const n = date ? daysUntil(date) : null;
 
   useEffect(() => {
-    if (!streaming && props.date) setMeta({ dueDate: props.date });
+    if (!streaming && props.date) setMeta({ dueDate: props.date, dueLabel: props.label });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [streaming, props.date]);
 
@@ -593,7 +593,7 @@ export function LetterBlock({ props, statementId }: P<{ recipient: string; subje
         </Btn>
         <Btn
           onClick={() => {
-            navigator.clipboard?.writeText(`${props.subject ?? ""}\n\n${body}`);
+            void navigator.clipboard?.writeText(`${props.subject ?? ""}\n\n${body}`).catch(() => {});
             flash();
             setStatus({ label: "Appeal drafted", tone: "calm" });
           }}
@@ -673,8 +673,14 @@ type DoseProps = { medication: string; strength: string; directions: string; dos
 
 export function DoseBlock({ props, statementId }: P<DoseProps>) {
   const key = statementId ?? "dose";
-  const { setStatus } = useDoc();
+  const { setStatus, setMeta } = useDoc();
+  const streaming = useIsStreaming();
   const doses = (props.doses ?? []).filter((d) => d && d.time);
+  const doseTimes = doses.map((d) => d.time).join(",");
+  useEffect(() => {
+    if (!streaming && doseTimes) setMeta({ doses: doseTimes.split(",") });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [streaming, doseTimes]);
   const day = todayKey();
   const [taken, setTaken] = useDocState<Record<string, number>>(`${key}.taken`, {});
   const [reminders, setReminders] = useDocState<boolean>(`${key}.reminders`, false);

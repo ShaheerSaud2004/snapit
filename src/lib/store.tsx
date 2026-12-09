@@ -21,7 +21,7 @@ export type Doc = {
   from?: string;
   status?: Status;
   /** what the paper asked for, kept so later papers can be compared against it */
-  meta?: { payee?: string; amount?: number; dueDate?: string };
+  meta?: { payee?: string; amount?: number; dueDate?: string; /** what the due date is for, when the paper says */ dueLabel?: string; /** dose times (HH:MM) for a medicine */ doses?: string[] };
   /** per-component UI state: paid, ticked, typed, signed */
   state: Record<string, unknown>;
 };
@@ -150,7 +150,9 @@ export function DocProvider({
         patch(id, (d) => (d.status?.label === status?.label && d.status?.tone === status?.tone ? d : { ...d, status })),
       setMeta: (meta) =>
         patch(id, (d) => {
-          const next = { ...d.meta, ...meta };
+          // A paper can carry several dates: the pile tracks the soonest one.
+          const later = meta?.dueDate && d.meta?.dueDate && meta.dueDate > d.meta.dueDate;
+          const next = later ? { ...meta, ...d.meta } : { ...d.meta, ...meta };
           return JSON.stringify(d.meta) === JSON.stringify(next) ? d : { ...d, meta: next };
         }),
     }),
