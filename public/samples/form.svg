@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040" font-family="Georgia, 'Times New Roman', serif">
+<rect width="800" height="1040" fill="#fffef9"/>
+<circle cx="84" cy="80" r="34" fill="none" stroke="#4c1d95" stroke-width="4"/><text x="84" y="90" font-size="28" font-weight="700" text-anchor="middle" fill="#4c1d95">L</text>
+<text x="136" y="72" font-size="28" font-weight="700" fill="#4c1d95">Lincoln Elementary School</text>
+<text x="136" y="98" font-size="15" fill="#555">3100 SE Clinton St, Portland, OR · Office (503) 555-0160</text>
+<line x1="48" y1="130" x2="752" y2="130" stroke="#4c1d95" stroke-width="3"/>
+<text x="400" y="176" font-size="26" font-weight="700" text-anchor="middle" fill="#111">FIELD TRIP PERMISSION SLIP</text>
+<g font-size="16" fill="#222">
+<text x="48" y="218">Dear families, Ms. Okafor's 4th grade class will visit the <tspan font-weight="700">Riverbend Science</tspan></text>
+<text x="48" y="242"><tspan font-weight="700">Museum</tspan> on <tspan font-weight="700">Friday, December 18, 2026</tspan>, leaving school at 8:45 AM and</text>
+<text x="48" y="266">returning by 2:30 PM. Travel is by school bus. Cost is $12 per student,</text>
+<text x="48" y="290">cash or check payable to Lincoln PTA.</text>
+<text x="48" y="326" font-weight="700">Please complete and return this slip by Tuesday, December 15, 2026.</text>
+</g>
+<g font-size="16" fill="#222">
+<text x="48" y="386">Student name</text><line x1="160" y1="390" x2="470" y2="390" stroke="#333"/>
+<text x="490" y="386">Grade / Teacher</text><line x1="612" y1="390" x2="752" y2="390" stroke="#333"/>
+<text x="48" y="438">Parent / guardian name</text><line x1="226" y1="442" x2="752" y2="442" stroke="#333"/>
+<text x="48" y="490">Daytime phone</text><line x1="166" y1="494" x2="400" y2="494" stroke="#333"/>
+<text x="420" y="490">Email</text><line x1="470" y1="494" x2="752" y2="494" stroke="#333"/>
+<text x="48" y="542">Emergency contact (name &amp; relationship)</text><line x1="352" y1="546" x2="752" y2="546" stroke="#333"/>
+<text x="48" y="594">Emergency contact phone</text><line x1="240" y1="598" x2="752" y2="598" stroke="#333"/>
+<text x="48" y="646">Allergies or medical conditions we should know about</text><line x1="48" y1="682" x2="752" y2="682" stroke="#333"/>
+<text x="48" y="730">Will your child carry medication on the trip?</text><rect x="400" y="716" width="16" height="16" fill="none" stroke="#333"/><text x="424" y="730">Yes</text><rect x="480" y="716" width="16" height="16" fill="none" stroke="#333"/><text x="504" y="730">No</text>
+<text x="48" y="774">Lunch:</text><rect x="110" y="760" width="16" height="16" fill="none" stroke="#333"/><text x="134" y="774">Bringing lunch from home</text><rect x="380" y="760" width="16" height="16" fill="none" stroke="#333"/><text x="404" y="774">School sack lunch</text>
+<text x="48" y="818">I can chaperone:</text><rect x="190" y="804" width="16" height="16" fill="none" stroke="#333"/><text x="214" y="818">Yes</text><rect x="270" y="804" width="16" height="16" fill="none" stroke="#333"/><text x="294" y="818">No</text>
+<text x="48" y="862">Photos of my child may be shared in the class newsletter:</text><rect x="500" y="848" width="16" height="16" fill="none" stroke="#333"/><text x="524" y="862">Yes</text><rect x="580" y="848" width="16" height="16" fill="none" stroke="#333"/><text x="604" y="862">No</text>
+</g>
+<text x="48" y="912" font-size="15" fill="#222">I give permission for my child to attend the field trip described above.</text>
+<line x1="48" y1="972" x2="470" y2="972" stroke="#333"/><text x="48" y="994" font-size="14" fill="#555">Parent / guardian signature</text>
+<line x1="520" y1="972" x2="752" y2="972" stroke="#333"/><text x="520" y="994" font-size="14" fill="#555">Date</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1040" width="560" height="1040" font-family="'Courier New', Courier, monospace">
+<rect width="560" height="1040" fill="#fff9d9"/>
+<rect x="0" y="0" width="560" height="96" fill="#c2410c"/>
+<text x="280" y="42" fill="#fff" font-size="24" font-weight="700" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">CITY OF PORTLAND</text>
+<text x="280" y="72" fill="#ffe8d6" font-size="18" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">PARKING CITATION · NOTICE OF VIOLATION</text>
+<g font-size="18" fill="#1a1a1a">
+<text x="32" y="140" font-weight="700">CITATION NO.  PK-2291847</text>
+<text x="32" y="176">DATE ISSUED   12/03/2026</text>
+<text x="32" y="204">TIME          4:42 PM</text>
+<text x="32" y="232">OFFICER       #3318 R. DELGADO</text>
+<line x1="32" y1="252" x2="528" y2="252" stroke="#1a1a1a" stroke-dasharray="4 4"/>
+<text x="32" y="286" font-weight="700">LOCATION</text>
+<text x="32" y="312">1200 BLK SE HAWTHORNE BLVD</text>
+<text x="32" y="338">METER NO. H-1207</text>
+<line x1="32" y1="358" x2="528" y2="358" stroke="#1a1a1a" stroke-dasharray="4 4"/>
+<text x="32" y="392" font-weight="700">VEHICLE</text>
+<text x="32" y="418">PLATE    7KLM 204   STATE OR</text>
+<text x="32" y="444">MAKE     HONDA</text>
+<text x="32" y="470">MODEL    ACCORD</text>
+<text x="32" y="496">COLOR    BLUE</text>
+<line x1="32" y1="516" x2="528" y2="516" stroke="#1a1a1a" stroke-dasharray="4 4"/>
+<text x="32" y="550" font-weight="700">VIOLATION</text>
+<text x="32" y="576">PCC 16.20.430</text>
+<text x="32" y="602">OVERTIME PARKING - METERED ZONE</text>
+<text x="32" y="628">(2 HR LIMIT) METER EXPIRED</text>
+</g>
+<rect x="32" y="656" width="496" height="92" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+<text x="52" y="692" font-size="20" font-weight="700">FINE DUE        $65.00</text>
+<text x="52" y="728" font-size="17">PAY BY 01/02/2027</text>
+<g font-size="14" fill="#1a1a1a" font-family="Helvetica, Arial, sans-serif">
+<text x="32" y="786">If not paid or contested by 01/02/2027 the fine increases to $95.00.</text>
+<text x="32" y="822" font-weight="700">TO PAY:</text><text x="100" y="822">portland.example/parking or call 503-555-0123</text>
+<text x="32" y="858" font-weight="700">TO CONTEST:</text><text x="132" y="858">You may request a review within 21 days of the</text>
+<text x="32" y="878">issue date (by 12/24/2026). Send a written statement and any</text>
+<text x="32" y="898">evidence to parkingappeals@portland.example or Parking Review,</text>
+<text x="32" y="918">1221 SW 4th Ave, Portland, OR 97204. Include the citation number.</text>
+</g>
+<g fill="#1a1a1a"><rect x="60" y="950" width="4" height="60"/><rect x="70" y="950" width="2" height="60"/><rect x="78" y="950" width="6" height="60"/><rect x="90" y="950" width="2" height="60"/><rect x="98" y="950" width="4" height="60"/><rect x="108" y="950" width="8" height="60"/><rect x="122" y="950" width="2" height="60"/><rect x="130" y="950" width="4" height="60"/><rect x="140" y="950" width="2" height="60"/><rect x="148" y="950" width="6" height="60"/><rect x="160" y="950" width="4" height="60"/><rect x="170" y="950" width="2" height="60"/><rect x="178" y="950" width="8" height="60"/><rect x="192" y="950" width="2" height="60"/><rect x="200" y="950" width="4" height="60"/><rect x="210" y="950" width="6" height="60"/><rect x="222" y="950" width="2" height="60"/><rect x="230" y="950" width="4" height="60"/><rect x="240" y="950" width="8" height="60"/><rect x="254" y="950" width="2" height="60"/><rect x="262" y="950" width="4" height="60"/><rect x="272" y="950" width="2" height="60"/><rect x="280" y="950" width="6" height="60"/><rect x="292" y="950" width="4" height="60"/></g>
+<text x="330" y="990" font-size="16">PK-2291847</text>
+</svg>

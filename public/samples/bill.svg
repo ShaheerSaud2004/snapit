@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040" font-family="Helvetica, Arial, sans-serif">
+<rect width="800" height="1040" fill="#fdfcf8"/>
+<rect width="800" height="118" fill="#0f5b46"/>
+<circle cx="70" cy="59" r="26" fill="none" stroke="#f6d365" stroke-width="5"/><path d="M74 40 L60 62 H72 L66 80 L82 56 H70 Z" fill="#f6d365"/>
+<text x="112" y="56" fill="#fff" font-size="28" font-weight="700">Cascade Power &amp; Light</text>
+<text x="112" y="82" fill="#cfe6dc" font-size="15">Residential electric service · Statement</text>
+<text x="752" y="52" fill="#fff" font-size="14" text-anchor="end">Statement date: Dec 4, 2026</text>
+<text x="752" y="76" fill="#cfe6dc" font-size="14" text-anchor="end">Page 1 of 2</text>
+<text x="48" y="168" font-size="13" fill="#777">SERVICE FOR</text>
+<text x="48" y="192" font-size="18" font-weight="700" fill="#222">MAYA RAHMAN</text>
+<text x="48" y="214" font-size="15" fill="#333">14 Alder Court, Apt 3B</text>
+<text x="48" y="234" font-size="15" fill="#333">Portland, OR 97214</text>
+<text x="48" y="270" font-size="13" fill="#777">ACCOUNT NUMBER</text><text x="48" y="292" font-size="17" font-weight="700" fill="#222">4471-208-93</text>
+<text x="250" y="270" font-size="13" fill="#777">SERVICE PERIOD</text><text x="250" y="292" font-size="17" font-weight="700" fill="#222">Nov 4 – Dec 3, 2026 (30 days)</text>
+<rect x="500" y="140" width="252" height="112" rx="8" fill="#f1f7f4" stroke="#0f5b46" stroke-width="2"/>
+<text x="520" y="170" font-size="13" fill="#0f5b46" font-weight="700">AMOUNT DUE</text>
+<text x="520" y="212" font-size="40" font-weight="700" fill="#111">$142.86</text>
+<text x="520" y="238" font-size="14" fill="#333">Due by <tspan font-weight="700">December 22, 2026</tspan></text>
+<line x1="48" y1="322" x2="752" y2="322" stroke="#ddd"/>
+<text x="48" y="356" font-size="16" font-weight="700" fill="#0f5b46">ACCOUNT SUMMARY</text>
+<g font-size="15" fill="#333">
+<text x="48" y="388">Previous balance</text><text x="752" y="388" text-anchor="end">$96.40</text>
+<text x="48" y="414">Payment received Nov 19 — thank you</text><text x="752" y="414" text-anchor="end">−$96.40</text>
+<text x="48" y="440" font-weight="700">Current charges</text><text x="752" y="440" text-anchor="end" font-weight="700">$142.86</text>
+</g>
+<line x1="48" y1="462" x2="752" y2="462" stroke="#ddd"/>
+<text x="48" y="496" font-size="16" font-weight="700" fill="#0f5b46">CURRENT CHARGES</text>
+<g font-size="15" fill="#333">
+<text x="48" y="528">Basic service charge</text><text x="752" y="528" text-anchor="end">$12.00</text>
+<text x="48" y="554">Energy use · 1,184 kWh × $0.0925</text><text x="752" y="554" text-anchor="end">$109.52</text>
+<text x="48" y="580">Winter peak adjustment (new this period)</text><text x="752" y="580" text-anchor="end">$9.84</text>
+<text x="48" y="606">City franchise fee</text><text x="752" y="606" text-anchor="end">$4.60</text>
+<text x="48" y="632">State &amp; local taxes</text><text x="752" y="632" text-anchor="end">$6.90</text>
+<line x1="48" y1="646" x2="752" y2="646" stroke="#999"/>
+<text x="48" y="672" font-weight="700">Total current charges</text><text x="752" y="672" text-anchor="end" font-weight="700">$142.86</text>
+</g>
+<text x="48" y="722" font-size="16" font-weight="700" fill="#0f5b46">YOUR USAGE HISTORY</text>
+<g font-size="12" fill="#555" text-anchor="middle">
+<rect x="70" y="806" width="70" height="54" fill="#b9d6ca"/><text x="105" y="878">AUG</text><text x="105" y="798">$88.12</text>
+<rect x="180" y="808" width="70" height="52" fill="#b9d6ca"/><text x="215" y="878">SEP</text><text x="215" y="800">$84.75</text>
+<rect x="290" y="804" width="70" height="56" fill="#b9d6ca"/><text x="325" y="878">OCT</text><text x="325" y="796">$91.30</text>
+<rect x="400" y="801" width="70" height="59" fill="#b9d6ca"/><text x="435" y="878">NOV</text><text x="435" y="793">$96.40</text>
+<rect x="510" y="772" width="70" height="88" fill="#0f5b46"/><text x="545" y="878" font-weight="700">DEC</text><text x="545" y="764" font-weight="700">$142.86</text>
+</g>
+<text x="610" y="790" font-size="13" fill="#333">This period: 1,184 kWh</text>
+<text x="610" y="810" font-size="13" fill="#333">Last period: 792 kWh</text>
+<text x="610" y="830" font-size="13" fill="#333">Avg. daily temp: 38°F</text>
+<text x="610" y="850" font-size="13" fill="#333">(last period 51°F)</text>
+<rect x="48" y="908" width="704" height="92" rx="6" fill="#f6f4ee"/>
+<text x="66" y="936" font-size="13" fill="#333">A late fee of $5.00 applies to balances unpaid after the due date.</text>
+<text x="66" y="958" font-size="13" fill="#333">Pay online at cascadepl.example/pay · by phone 1-800-555-0119 (24 hours)</text>
+<text x="66" y="980" font-size="13" fill="#333">Customer service: Mon–Fri 7am–7pm · help@cascadepl.example</text>
+</svg>
