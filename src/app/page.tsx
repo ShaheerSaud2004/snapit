@@ -9,7 +9,7 @@ import { kindMeta, kindStyle } from "@/components/blocks";
 import type { Kind } from "@/lib/defs";
 import { library } from "@/lib/library";
 import { samples, type Sample } from "@/lib/samples";
-import { demoProfile, DocProvider, profileFields, useStore, type Doc, type Profile, type Status } from "@/lib/store";
+import { demoProfile, DocProvider, hasProfile, profileFields, useStore, type Doc, type Profile, type Status } from "@/lib/store";
 import { countdown, cx, daysUntil, fileToDataUrl, parseDay, shortDate, toJpeg, todayKey } from "@/lib/util";
 
 type Mode = { mode: "live" | "demo"; provider: string | null };
@@ -80,7 +80,8 @@ export default function App() {
           method: "POST",
           signal: controller.signal,
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ image: sendImage, sampleId: doc.sampleId, profile, history, today: todayKey() }),
+          // The sample papers belong to a made-up household, so they are read with its details until you add your own.
+          body: JSON.stringify({ image: sendImage, sampleId: doc.sampleId, profile: doc.sampleId && !hasProfile(profile) ? demoProfile : profile, history, today: todayKey() }),
         });
         if (!res.ok || !res.body) {
           const info = await res.json().catch(() => null);
@@ -224,7 +225,7 @@ export default function App() {
         </motion.div>
       ) : (
         <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>
-          <Home docs={docs} ready={store.ready} onFile={snapFile} onSample={snapSample} onOpen={setOpenId} onRemove={remove} />
+          <Home docs={docs} ready={store.ready} needsProfile={store.ready && !hasProfile(profile)} onProfile={() => setShowProfile(true)} onFile={snapFile} onSample={snapSample} onOpen={setOpenId} onRemove={remove} />
         </motion.div>
       )}
 
@@ -261,6 +262,8 @@ export default function App() {
 function Home({
   docs,
   ready,
+  needsProfile,
+  onProfile,
   onFile,
   onSample,
   onOpen,
@@ -268,6 +271,8 @@ function Home({
 }: {
   docs: Doc[];
   ready: boolean;
+  needsProfile: boolean;
+  onProfile: () => void;
   onFile: (file: File | null | undefined) => void;
   onSample: (sample: Sample) => void;
   onOpen: (id: string) => void;
@@ -300,6 +305,17 @@ function Home({
             </button>
           </div>
           <p className="mt-3 text-sm text-muted">You can also drop or paste a photo anywhere on this page.</p>
+          {needsProfile ? (
+            <button type="button" onClick={onProfile} className="card mt-6 flex w-full max-w-md items-center gap-3 !p-4 text-left transition hover:shadow-md">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white">
+                <UserRound size={18} />
+              </span>
+              <span>
+                <span className="block font-medium">Tell Snap-it who you are, once</span>
+                <span className="block text-sm text-muted">Forms fill themselves and letters go out in your name. Stays on this device.</span>
+              </span>
+            </button>
+          ) : null}
           <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
           <input ref={upload} type="file" accept="image/*" hidden onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
         </div>
@@ -409,6 +425,12 @@ function Home({
           </ul>
         )}
       </section>
+      <footer className="no-print mt-16 border-t border-line/70 pt-6 text-sm leading-relaxed text-muted">
+        <p className="max-w-2xl">
+          Your papers, profile and progress are stored only in this browser. A photo is sent to an AI model once, to be read. Snap-it reads carefully
+          but can misread: check amounts and dates against the paper before you pay or send anything. It does not give legal or medical advice.
+        </p>
+      </footer>
     </main>
   );
 }
@@ -572,8 +594,11 @@ function ProfileSheet({ profile, onChange, onClose }: { profile: Profile; onChan
           <button type="button" className="btn bg-ink text-white flex-1" onClick={onClose}>
             Done
           </button>
-          <button type="button" className="btn btn-quiet" onClick={() => onChange(demoProfile)}>
-            <UserRound size={16} /> Use demo profile
+          <button type="button" className="btn btn-quiet" onClick={() => onChange(demoProfile)} title="Fill in a made-up household to try things out">
+            <UserRound size={16} /> Demo
+          </button>
+          <button type="button" className="btn btn-quiet" onClick={() => onChange({})}>
+            Clear
           </button>
         </div>
       </motion.aside>

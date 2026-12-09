@@ -128,7 +128,7 @@ export const Alert = def(
 
 export const FilledForm = def(
   "FilledForm",
-  "The paper form rebuilt as an editable form with every field already filled in. Fill from the user's profile wherever possible. source says where each value came from: 'profile' (from the saved profile), 'paper' (printed on the form), 'ask' (only the user can answer; leave value empty or give a sensible default).",
+  "The paper form rebuilt as an editable form with every field already filled in. Fill from the user's profile wherever possible. source says where each value came from: 'profile' (from the saved profile), 'paper' (printed on the form), 'ask' (only the user can answer; leave value empty. Never pre-answer a consent, permission, volunteering or yes/no choice for them).",
   z.object({
     title: z.string(),
     fields: z.array(

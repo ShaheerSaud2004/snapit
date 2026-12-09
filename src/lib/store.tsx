@@ -60,6 +60,9 @@ export const demoProfile: Profile = {
   doctor: "Dr. Lena Park, (503) 555-0190",
 };
 
+/** True once the person has told Snap-it anything about themselves. */
+export const hasProfile = (p: Profile) => Object.values(p).some((v) => v?.trim());
+
 const DOCS_KEY = "snapit.docs.v1";
 const PROFILE_KEY = "snapit.profile.v1";
 const MAX_DOCS = 12;
@@ -75,7 +78,7 @@ function read<T>(key: string, fallback: T): T {
 
 export function useStore() {
   const [docs, setDocs] = useState<Doc[]>([]);
-  const [profile, setProfile] = useState<Profile>(demoProfile);
+  const [profile, setProfile] = useState<Profile>({});
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -83,7 +86,7 @@ export function useStore() {
     const saved = read<Doc[]>(DOCS_KEY, []).filter((d) => !d.streaming && d.response);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDocs(saved);
-    setProfile(read<Profile>(PROFILE_KEY, demoProfile));
+    setProfile(read<Profile>(PROFILE_KEY, {}));
     setReady(true);
   }, []);
 

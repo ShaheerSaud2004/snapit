@@ -18,7 +18,7 @@ const rules = [
   "bill or invoice: PayCard first. Add Compare when the paper prints earlier amounts or usage, or the history has earlier bills from the same sender. Add LineItems and flag lines that are new, unusual or look wrong.",
   "ticket, fine or penalty: use Paths to offer paying against contesting. Put the path you would honestly recommend first and say why in advice. The contest path needs a complete Letter built only on facts that are true from the paper and profile, a Checklist of evidence, and the appeal Deadline. Never fabricate a defence; if there is no real ground, say so in advice and recommend paying.",
   "prescription or medicine label: DoseSchedule with concrete clock times that fit a normal day, the label's own warnings as an Alert, then Refill. Only restate what the label says. Never add medical advice, dosing changes or interaction claims that are not printed on it.",
-  "form: FilledForm with every field on the paper, in the paper's order, pre-filled from the profile. Mark what only the user can answer as 'ask'. Then the return Deadline, then Signature if it needs signing.",
+  "form: FilledForm with every field on the paper, in the paper's order, pre-filled from the profile. Mark what only the user can answer as 'ask' and leave its value empty: never choose a consent, permission or preference for them. Then the return Deadline, then Signature if it needs signing.",
   "Anything else: compose the components that fit. If the photo is not a document at all, return a Screen of kind 'other' with a single Note saying what you see and asking for a clearer photo of a paper.",
   "Dates in props are YYYY-MM-DD. Amounts are plain numbers. Write copy the way a sharp friend would say it: short, concrete, no filler.",
 ];

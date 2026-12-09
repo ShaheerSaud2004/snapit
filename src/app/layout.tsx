@@ -8,6 +8,13 @@ const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["
 export const metadata: Metadata = {
   title: "Snap-it · photograph the paper, get the screen",
   description: "Photograph a bill, a ticket, a prescription or a form and get the screen for dealing with it.",
+  applicationName: "Snap-it",
+  appleWebApp: { capable: true, title: "Snap-it", statusBarStyle: "default" },
+  openGraph: {
+    title: "Snap-it",
+    description: "Snap the paper. Get the screen. Bills, tickets, prescriptions and forms, already dealt with.",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#f3efe6", width: "device-width", initialScale: 1 };
