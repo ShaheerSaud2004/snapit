@@ -1,5 +1,7 @@
 # Snap-it
 
+**Live:** https://web-production-cac36aec.up.railway.app
+
 Photograph any piece of paper and get the screen for dealing with it.
 
 - A **bill** becomes a pay card with the due date and a "higher than last month" comparison.
